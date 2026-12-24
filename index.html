@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy and economic research · Farzad Vaziri</title>
+<meta name="description" content="Policy and economic research: 8 interactive analyses on AI and work in developing economies, whether policies worked, and politics and the regional economy, each built on open data with its method published.">
+<meta name="color-scheme" content="light dark">
+<style>@font-face{font-family:'Public Sans';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/public-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Public Sans';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/public-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Public Sans';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/public-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Public Sans';font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/public-sans-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Spectral';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/spectral-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Spectral';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/spectral-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Spectral';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/spectral-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Spectral';font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/spectral-latin-400-italic.woff2) format('woff2')}
+:root{--ink:#16241f;--muted:#55635d;--green:#0f3d33;--green2:#1f5a4b;--mark:#f4e27a;--line:#d7dcd6;--band:#f2f1ec;--bg:#ffffff;--card:#ffffff;--btn:#0f3d33;--btnt:#fff;--live:#1f7a4f}
+@media (prefers-color-scheme:dark){:root{--ink:#e7ece8;--muted:#a4b1ab;--green:#8fd6bd;--green2:#6fbfa5;--mark:#5c5214;--line:#2b3a34;--band:#121c18;--bg:#0c1411;--card:#101a16;--btn:#8fd6bd;--btnt:#0c1411;--live:#6fd6a0}img{filter:brightness(.92)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 'Public Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%;height:auto;display:block}
+mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;padding:0 .1em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:6px 10px;z-index:9}
+/* utility bar + header */
+.util{background:#0f3d33;color:#e9f2ee;font-size:.8rem;letter-spacing:.04em}
+.util .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:7px;padding-bottom:7px}
+.util b{font-weight:600}
+.mast{border-bottom:1px solid var(--line)}
+.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo{width:34px;height:40px;border:2px solid var(--green);border-radius:2px;display:grid;align-content:center;gap:4px;padding:0 6px}
+.logo i{display:block;height:3px;background:var(--green)}.logo i:nth-child(2){width:70%}.logo i:nth-child(3){width:85%;background:#d8b72c}
+.brand span{font:600 1.2rem/1.1 'Spectral',Georgia,serif}.brand small{display:block;font:400 .78rem 'Public Sans',sans-serif;color:var(--muted)}
+.mast nav{display:flex;gap:22px;font-size:.92rem;font-weight:600;flex-wrap:wrap}
+.mast nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}.mast nav a:hover{border-color:var(--green)}
+/* hero */
+.hero{padding:56px 0 48px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.55fr 1fr;gap:56px;align-items:start}
+.eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green2);margin:0 0 10px}
+h1,h2,h3{font-family:'Spectral',Georgia,serif;font-weight:600;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(2.4rem,5vw,3.7rem);line-height:1.04;color:var(--green)}
+.lede{font-size:1.2rem;line-height:1.55;margin:22px 0 0;max-width:40em}
+.facts{display:flex;gap:28px;margin:28px 0 0;padding:0;list-style:none;flex-wrap:wrap}
+.facts li{border-top:3px solid var(--green);padding-top:8px;font-size:.88rem;color:var(--muted);min-width:120px}
+.facts b{display:block;font:600 1.7rem/1.1 'Spectral',serif;color:var(--ink)}
+.prog{background:var(--band);border-top:4px solid var(--green);padding:22px 24px}
+.prog h2{font-size:1.15rem;margin-bottom:10px}
+.prog ol{list-style:none;margin:0;padding:0}
+.prog li{border-top:1px solid var(--line)}
+.prog a{display:block;text-decoration:none;padding:12px 0}
+.prog a span{display:block;font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green2)}
+.prog a{font:600 1.08rem/1.3 'Spectral',serif}.prog a:hover{color:var(--green2)}
+.prog em{display:block;font:400 .85rem 'Public Sans',sans-serif;color:var(--muted);font-style:normal}
+.prog .first a{padding-top:4px}
+/* flagship */
+.flag{background:var(--band);padding:56px 0;border-bottom:1px solid var(--line)}
+.flag .wrap{display:grid;grid-template-columns:1fr 1.22fr;gap:48px;align-items:start}
+.kind{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.kind span{padding:3px 8px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.kind span:first-child{background:var(--green);border-color:var(--green);color:var(--bg)}
+.kind .live{color:var(--live)}.kind .live:before{content:"● "}
+.flag h2{font-size:clamp(1.9rem,3.4vw,2.6rem);line-height:1.1}
+.flag h2 a,.pub h3 a{text-decoration:none}.flag h2 a:hover,.pub h3 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.stand{font-size:1.08rem;margin:16px 0 0}
+.kfl{margin:26px 0 0}.kfl h3{font:700 .8rem 'Public Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--green2);margin-bottom:6px}
+.kfl ol{list-style:none;margin:0;padding:0}
+.kfl li{display:grid;grid-template-columns:44px 1fr;gap:6px;border-top:1px solid var(--line);padding:12px 0}
+.kfl .fn{font:600 1.5rem/1 'Spectral',serif;color:var(--green)}.kfl p{margin:0}
+.links{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:22px 0 0}
+.btn{display:inline-block;background:var(--btn);color:var(--btnt);text-decoration:none;font-weight:600;padding:11px 18px;border-radius:2px}
+.btn:hover{background:var(--green2)}
+.more{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.fig{margin:0;background:var(--card);border:1px solid var(--line);padding:10px}
+.fig figcaption,.nfig figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.45}
+.fig figcaption b,.nfig figcaption b{color:var(--ink)}
+.src{display:block;font-size:.8rem}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.thumbs figure{margin:0}.thumbs img{border:1px solid var(--line)}
+.thumbs figcaption{font-size:.8rem;font-weight:600;margin-top:6px;line-height:1.3}
+/* areas */
+.area{padding:60px 0 20px}
+.area-h{border-top:4px solid var(--green);padding-top:18px;max-width:46em;margin-bottom:12px}
+.area-h h2{font-size:clamp(1.8rem,3vw,2.3rem);color:var(--green)}
+.area-h p:last-child{color:var(--muted);margin:10px 0 0}
+.pub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;padding:32px 0;border-bottom:1px solid var(--line)}
+.pub:last-child{border-bottom:0}
+.pub-pic{margin:0}.pub-pic img{border:1px solid var(--line)}
+.pub h3{font-size:1.65rem;line-height:1.15}
+.meta{font-size:.86rem;color:var(--muted);margin:6px 0 12px}
+.pub-txt>p{margin:0 0 10px}
+.kf{border-left:4px solid #d8b72c;background:var(--band);padding:10px 14px;margin:14px 0 0}
+.kf b{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green2)}.kf p{margin:4px 0 0}
+.pub .links{margin-top:16px}
+/* notes */
+.notes{background:var(--band);padding:60px 0;margin-top:40px;border-top:1px solid var(--line)}
+.notes .intro{max-width:46em;color:var(--muted);margin:10px 0 26px}
+.notes h2{font-size:clamp(1.8rem,3vw,2.3rem);color:var(--green)}
+.note{background:var(--card);border:1px solid var(--line);margin-bottom:10px}
+.note summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:150px 1fr auto;grid-template-areas:"nn nt chev" "nn nm chev";column-gap:18px;padding:16px 20px;align-items:center}
+.note summary::-webkit-details-marker{display:none}
+.nn{grid-area:nn;font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green2)}
+.nt{grid-area:nt;font:600 1.25rem/1.25 'Spectral',serif}
+.nm{grid-area:nm;font-size:.84rem;color:var(--muted)}
+.chev{grid-area:chev;width:14px;height:14px;border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(45deg);transition:transform .2s}
+.note[open] .chev{transform:rotate(225deg)}
+.note summary:hover .nt{text-decoration:underline;text-underline-offset:3px}
+.note-in{padding:4px 20px 24px;border-top:1px solid var(--line)}
+.nfig{margin:18px auto 8px;max-width:880px}.nfig img{border:1px solid var(--line);margin:0 auto}
+.rows .row{display:grid;grid-template-columns:170px 1fr;gap:20px;border-top:1px solid var(--line);padding:14px 0}
+.rows h4{margin:2px 0 0;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green2)}
+.rows p,.rows ul{margin:0}.rows ul{padding-left:1.1em}.rows li{margin:0 0 6px}
+/* footer */
+footer{background:#0f3d33;color:#dfeae5;padding:40px 0;font-size:.88rem}
+footer .wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:40px}
+footer b{color:#fff}footer p{margin:0 0 10px}
+footer .name{font:600 1.3rem 'Spectral',serif;color:#fff;margin-bottom:6px}
+:focus-visible{outline:3px solid #d8b72c;outline-offset:2px}
+@media (max-width:1000px){.hero .wrap,.flag .wrap{grid-template-columns:1fr;gap:32px}.thumbs{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:820px){.pub{grid-template-columns:1fr;gap:18px}footer .wrap{grid-template-columns:1fr;gap:16px}}
+@media (max-width:640px){.wrap{padding:0 18px}.util .wrap span:last-child{display:none}.mast nav{gap:14px;font-size:.86rem}
+ .hero{padding:36px 0}.lede{font-size:1.08rem}.flag,.notes{padding:40px 0}.area{padding:40px 0 10px}
+ .note summary{grid-template-columns:1fr auto;grid-template-areas:"nn chev" "nt chev" "nm chev";padding:14px 16px}
+ .rows .row{grid-template-columns:1fr;gap:4px}.note-in{padding:4px 16px 20px}.facts{gap:18px}.facts b{font-size:1.4rem}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="util"><div class="wrap"><span><b>Research programme</b> · Policy and economic research</span><span>Interactive analyses built on open data</span></div></div>
+<header class="mast"><div class="wrap">
+  <a class="brand" href="#top"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><span>Policy &amp; Economic Research<small>Farzad Vaziri</small></span></a>
+  <nav aria-label="Sections"><a href="#programme">Programme</a><a href="#flagship">Flagship</a><a href="#area-1">Research areas</a><a href="#notes">Evidence notes</a></nav>
+</div></header>
+<main id="main">
+<section class="hero" id="programme"><div class="wrap">
+  <div>
+    <p class="eyebrow">Research programme</p>
+    <h1>Policy and economic research</h1>
+    <p class="lede">For policy analysts, evaluators and public-sector teams who need evidence they can check. These interactive analyses ask whether a policy did what it promised, how far AI could reach into work in developing economies, how laws spread and big projects slip, and where politics and productivity part ways across the UK. Each one is built on <mark>public data, with its method published</mark>; where any figure is simulated, the page says so.</p>
+    <p class="wake" style="color:var(--muted);font-size:.92rem;margin:12px 0 0">Live apps may take up to 30 seconds to wake on first visit.</p>
+    <ul class="facts"><li><b>8</b>interactive analyses</li><li><b>3</b>research areas</li><li><b>8</b>evidence notes</li></ul>
+  </div>
+  <aside class="prog" aria-labelledby="prog-h">
+    <h2 id="prog-h">In this programme</h2>
+    <ol><li class="first"><a href="#flagship"><span>Flagship</span>AI Exposure in the Informal Economy<em>1 analysis</em></a></li><li><a href="#area-1"><span>Area 1</span>AI, work and development<em>2 analyses</em></a></li><li><a href="#area-2"><span>Area 2</span>Did the policy work?<em>3 analyses</em></a></li><li><a href="#area-3"><span>Area 3</span>Politics and the regional economy<em>2 analyses</em></a></li></ol>
+  </aside>
+</div></section>
+
+<section class="flag" id="flagship" aria-labelledby="f-h"><div class="wrap">
+  <div>
+    <p class="kind"><span>Flagship analysis</span><span class="live">Live</span><span>Interactive</span></p>
+    <h2 id="f-h"><a href="https://ai-exposure-informal-economy.streamlit.app" target="_blank" rel="noopener">AI Exposure in the Informal Economy</a></h2>
+    <p class="meta">30 low- and middle-income countries, with the UK and US as benchmarks · data 2016–2025</p>
+    <p class="stand">How much work could generative AI reach in 30 low- and middle-income countries, once you allow for informal jobs? Three exposure indices, an informality adjustment with honest uncertainty bands, a 'reliable enough for a minister?' flag for every country, and a fiscal early-warning view of labour-tax revenue at risk to 2030.</p>
+    <div class="kfl"><h3>Key findings</h3><ol><li><span class="fn">01</span><p>In Nigeria, <mark>20.3%</mark> of employment is in occupations generative AI could reach; allowing for informal work brings that to <mark>11.2%</mark>. Across 29 low- and middle-income countries the median falls from 17.8% to 13.2%.</p></li><li><span class="fn">02</span><p>The uncertainty is mostly about informal work. Nigeria's band runs from <mark>2% to 20%</mark>, and most of that width comes from one assumption that no current dataset pins down.</p></li><li><span class="fn">03</span><p>At default settings only <mark>15 of 32</mark> countries pass every reliability rule (14 amber, 3 red). In Nigeria, 81% of the headline comes from a single group, sales workers, who are mostly market traders.</p></li></ol></div>
+    <p class="links"><a class="btn" href="https://ai-exposure-informal-economy.streamlit.app" target="_blank" rel="noopener">Open the analysis →</a><a class="more" href="#n-aie">Evidence note 1 ↓</a></p>
+  </div>
+  <div>
+    <figure class="fig"><a href="https://ai-exposure-informal-economy.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/aie-main.jpg" width="980" height="860" alt="Country explorer for Nigeria: headline exposure before and after the informality adjustment, an amber reliability flag, and index sensitivity bars for three exposure indices"></a><figcaption><b>Figure.</b> Country explorer, Nigeria: exposure before and after the informality adjustment, and how much it depends on the index. <span class="src">Source: ILO GenAI index 2025, ILOSTAT, World Bank WDI, OECD, IMF.</span></figcaption></figure>
+    <div class="thumbs"><figure><a href="https://ai-exposure-informal-economy.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/aie-ranking.jpg" width="1000" height="625" loading="lazy" alt="Dot-and-whisker ranking of 32 countries by adjusted and unadjusted exposure, coloured by region"></a><figcaption>Ranking, with uncertainty</figcaption></figure><figure><a href="https://ai-exposure-informal-economy.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/aie-scatter.jpg" width="1000" height="625" loading="lazy" alt="Two scatters of adjusted exposure against GDP per capita and against informal employment"></a><figcaption>Income and informality</figcaption></figure><figure><a href="https://ai-exposure-informal-economy.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/aie-montecarlo.jpg" width="1039" height="580" loading="lazy" alt="Scenario table and four Monte Carlo fan charts of labour-tax revenue at risk to 2030"></a><figcaption>Fiscal scenarios to 2030</figcaption></figure><figure><a href="https://ai-exposure-informal-economy.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/aie-flag.jpg" width="1000" height="625" loading="lazy" alt="Six reliability rules with green and amber results and a note on why the flag is amber"></a><figcaption>Reliable enough for a minister?</figcaption></figure></div>
+  </div>
+</div></section>
+
+<section class="area" id="area-1" aria-labelledby="area-1-h">
+  <div class="wrap">
+    <header class="area-h"><p class="eyebrow">Research area 1</p><h2 id="area-1-h">AI, work and development</h2><p>Who new technology reaches and who data can't see: AI exposure in informal economies, people outside mobile coverage, and a census rebuilt from a handful of totals.</p></header>
+    
+      <article class="pub" id="d-nigeria">
+        <figure class="pub-pic"><a href="https://beyond-the-network.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/nigeria-card.jpg" width="1000" height="625" loading="lazy" alt="Map of Nigeria shaded by the share of people living outside mapped mobile coverage"></a></figure>
+        <div class="pub-txt">
+          <p class="kind"><span>Interactive analysis 02</span><span class="live">Live</span><span class="tag">Simulated phone counts, labelled</span></p>
+          <h3><a href="https://beyond-the-network.streamlit.app" target="_blank" rel="noopener">Beyond the Network</a></h3>
+          <p class="meta">Nigeria · 774 local government areas · OpenCelliD towers and WorldPop 2025</p>
+          <p>Phone data only sees people where there's signal. Explore who lives outside mobile coverage in Nigeria, and test how far a model can be trusted when it has to guess beyond the network.</p>
+          <div class="kf"><b>Key finding</b><p>At 10 km, <mark>34% of Nigerians (80.7 million)</mark> live outside mapped coverage, and models trained where the network can see get worse the further they have to guess.</p></div>
+          <p class="links"><a class="btn" href="https://beyond-the-network.streamlit.app" target="_blank" rel="noopener">Open the analysis →</a><a class="more" href="#n-nigeria">Evidence note 2 ↓</a></p>
+        </div>
+      </article>
+      <article class="pub" id="d-ghana">
+        <figure class="pub-pic"><a href="https://census-downscaling-lab.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/ghana-card.jpg" width="1000" height="625" loading="lazy" alt="Map of Ghana's estimated population on a fine grid, rebuilt from 16 regional totals"></a></figure>
+        <div class="pub-txt">
+          <p class="kind"><span>Interactive analysis 03</span><span class="live">Live</span><span class="tag">Real census data</span></p>
+          <h3><a href="https://census-downscaling-lab.streamlit.app" target="_blank" rel="noopener">Census Downscaling Lab</a></h3>
+          <p class="meta">Ghana · 16 regions · 260 districts · 2021 census on a 100 m grid</p>
+          <p>If you only knew 16 regional totals, could you rebuild where Ghana's 31 million people live? Compare five downscaling models on a 100 m grid, check them against the real 2021 census district counts, and see whether their uncertainty bands can be trusted.</p>
+          <div class="kf"><b>Key finding</b><p>From only 16 regional totals, the Bayesian model's median district error is <mark>21.7%</mark> and its 90% band holds the true count in 91.9% of districts, though a plain building-count rule is more accurate (15.9%).</p></div>
+          <p class="links"><a class="btn" href="https://census-downscaling-lab.streamlit.app" target="_blank" rel="noopener">Open the analysis →</a><a class="more" href="#n-ghana">Evidence note 3 ↓</a></p>
+        </div>
+      </article>
+  </div>
+</section>
+<section class="area" id="area-2" aria-labelledby="area-2-h">
+  <div class="wrap">
+    <header class="area-h"><p class="eyebrow">Research area 2</p><h2 id="area-2-h">Did the policy work?</h2><p>Evaluating and tracking public policy: an alcohol price floor tested against a comparison area, how laws spread between places, and how the government's biggest projects are delivering.</p></header>
+    
+      <article class="pub" id="d-mup">
+        <figure class="pub-pic"><a href="https://minimum-unit-pricing.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/mup-card.jpg" width="1000" height="625" loading="lazy" alt="Line chart of litres of pure alcohol sold per adult in Scotland and in England and Wales, 2000 to 2021"></a></figure>
+        <div class="pub-txt">
+          <p class="kind"><span>Interactive analysis 04</span><span class="live">Live</span><span class="tag">Controlled interrupted time series</span></p>
+          <h3><a href="https://minimum-unit-pricing.streamlit.app" target="_blank" rel="noopener">Did Minimum Unit Pricing Work?</a></h3>
+          <p class="meta">Scotland against England & Wales · annual retail sales 2000–2025</p>
+          <p>Did Scotland's minimum price for alcohol cut how much people buy? Compare Scotland with England &amp; Wales, see the estimated effect with honest uncertainty and placebo tests, and read both sides of the debate.</p>
+          <div class="kf"><b>Key finding</b><p>The 50p minimum price is linked to a <mark>3.1% fall</mark> in alcohol sold per adult (95% CI −4.8% to −1.4%), close to Public Health Scotland's −3.0%. The fall is in shops and supermarkets, not pubs.</p></div>
+          <p class="links"><a class="btn" href="https://minimum-unit-pricing.streamlit.app" target="_blank" rel="noopener">Open the analysis →</a><a class="more" href="#n-mup">Evidence note 4 ↓</a></p>
+        </div>
+      </article>
+      <article class="pub" id="d-diffusion">
+        <figure class="pub-pic"><a href="https://policy-diffusion-map.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/diffusion-card.jpg" width="1000" height="625" loading="lazy" alt="Map of Europe shaded by type of same-sex union law in 2025, beside an adoption curve and lists of first and latest adopters"></a></figure>
+        <div class="pub-txt">
+          <p class="kind"><span>Interactive analysis 05</span><span class="live">Live</span><span class="tag">Open data, CC0 core</span></p>
+          <h3><a href="https://policy-diffusion-map.streamlit.app" target="_blank" rel="noopener">Policy Diffusion Map</a></h3>
+          <p class="meta">50 US states and EU-27 + UK · 12 policies · 1960–2025</p>
+          <p>An animated map of how 12 policies spread, from state lotteries and medical cannabis to same-sex unions, carbon taxes and corporate tax rates. Press play to see each place change colour as it adopts, alongside the adoption S-curve and the first and latest adopters. Built on open data, including SPID (Boehmke et al. 2020).</p>
+          <div class="kf"><b>Key finding</b><p>Medical cannabis spread from California in 1996 to <mark>39 of 50</mark> states by 2025. In Europe, 24 of 28 countries now recognise same-sex unions, and the median corporate tax rate fell from <mark>32% to 22%</mark> between 2000 and 2025.</p></div>
+          <p class="links"><a class="btn" href="https://policy-diffusion-map.streamlit.app" target="_blank" rel="noopener">Open the analysis →</a><a class="more" href="#n-diffusion">Evidence note 5 ↓</a></p>
+        </div>
+      </article>
+      <article class="pub" id="d-projects">
+        <figure class="pub-pic"><a href="https://major-projects-tracker.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/projects-card.jpg" width="1000" height="625" loading="lazy" alt="Sankey diagram of how project delivery ratings moved between the 2025 and 2026 reports, beside a Markov transition matrix"></a></figure>
+        <div class="pub-txt">
+          <p class="kind"><span>Interactive analysis 06</span><span class="live">Live</span><span class="tag">Official data, OGL</span></p>
+          <h3><a href="https://major-projects-tracker.streamlit.app" target="_blank" rel="noopener">Major Projects Tracker</a></h3>
+          <p class="meta">UK Government Major Projects Portfolio · 14 annual reports, 2013–2026</p>
+          <p>Which of the UK government's biggest projects are slipping, and which could turn red next? Follow 14 years of delivery-confidence ratings, see how ratings move between reports, watch end dates drift, and test a red-rating risk model against the simple rule that red stays red.</p>
+          <div class="kf"><b>Key finding</b><p>In the 2026 report <mark>18% of 189 projects</mark> are rated red and the median end date has slipped <mark>17 months</mark> since first reported. An amber project has about a 17% chance of turning red within two reports.</p></div>
+          <p class="links"><a class="btn" href="https://major-projects-tracker.streamlit.app" target="_blank" rel="noopener">Open the analysis →</a><a class="more" href="#n-projects">Evidence note 6 ↓</a></p>
+        </div>
+      </article>
+  </div>
+</section>
+<section class="area" id="area-3" aria-labelledby="area-3-h">
+  <div class="wrap">
+    <header class="area-h"><p class="eyebrow">Research area 3</p><h2 id="area-3-h">Politics and the regional economy</h2><p>Where parties stand, read from what they say in Parliament, and why some parts of the UK produce so much more than others.</p></header>
+    
+      <article class="pub" id="d-speech">
+        <figure class="pub-pic"><a href="https://uk-speech-positions.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/speech-card.jpg" width="1000" height="625" loading="lazy" alt="Lines of Conservative and Labour positions on health and the NHS by quarter since 2005, with uncertainty bands and election lines"></a></figure>
+        <div class="pub-txt">
+          <p class="kind"><span>Interactive analysis 07</span><span class="live">Live</span><span class="tag">Experimental</span></p>
+          <h3><a href="https://uk-speech-positions.streamlit.app" target="_blank" rel="noopener">UK Speech Positions</a></h3>
+          <p class="meta">House of Commons · 1.32 million speeches · May 2005 – Nov 2026</p>
+          <p>Where UK parties and front-benchers sit on NHS, Brexit, energy, immigration and business, read from 20 years of Commons speeches. Pick an area, compare up to four parties or front-benchers, and watch positions move quarter by quarter, with uncertainty bands and election lines.</p>
+          <div class="kf"><b>Key finding</b><p>An experimental measure, checked openly: <mark>31 of 45</mark> quarterly fits put the parties in the same order as their manifestos, and four of nine policy areas are held back because the parties don't separate enough.</p></div>
+          <p class="links"><a class="btn" href="https://uk-speech-positions.streamlit.app" target="_blank" rel="noopener">Open the analysis →</a><a class="more" href="#n-speech">Evidence note 7 ↓</a></p>
+        </div>
+      </article>
+      <article class="pub" id="d-productivity">
+        <figure class="pub-pic"><a href="https://regional-output.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/regprod-card.jpg" width="1000" height="625" loading="lazy" alt="Shift-share waterfall splitting a region's productivity gap into industry mix, within-industry, interaction and imputed rent, beside a scatter of all regions"></a></figure>
+        <div class="pub-txt">
+          <p class="kind"><span>Interactive analysis 08</span><span class="live">Live</span><span class="tag">Official data, OGL</span></p>
+          <h3><a href="https://regional-output.streamlit.app" target="_blank" rel="noopener">Regional Productivity</a></h3>
+          <p class="meta">UK · ITL1, ITL2 and ITL3 regions · 2004–2023</p>
+          <p>Why are some UK regions more productive than others? Split each region's gap into what it does and how well it does it, check whether poorer regions are catching up, and test ‘what if’ industry mixes.</p>
+          <div class="kf"><b>Key finding</b><p>Inner London – West produces <mark>twice as much per hour</mark> as Mid and South West Wales, and from 2004 to 2019 poorer regions grew no faster (β = +0.13, p = 0.74).</p></div>
+          <p class="links"><a class="btn" href="https://regional-output.streamlit.app" target="_blank" rel="noopener">Open the analysis →</a><a class="more" href="#n-productivity">Evidence note 8 ↓</a></p>
+        </div>
+      </article>
+  </div>
+</section>
+<section class="notes" id="notes" aria-labelledby="notes-h"><div class="wrap">
+  <p class="eyebrow">Methods</p>
+  <h2 id="notes-h">Evidence notes</h2>
+  <p class="intro">One note per analysis: the question, the data and its licence, the method, the main results, what you can explore, and the caveats. Select a title to open it.</p>
+  
+    <details class="note" id="n-aie" open>
+      <summary><span class="nn">Evidence note 1</span><span class="nt">AI Exposure in the Informal Economy</span><span class="nm">30 low- and middle-income countries, with the UK and US as benchmarks · data 2016–2025</span><span class="chev" aria-hidden="true"></span></summary>
+      <div class="note-in">
+        <figure class="nfig"><img src="assets/previews/aie-fig.jpg" width="980" height="550" loading="lazy" alt="Scatter of adjusted high-exposure share against the IMF AI Preparedness Index for 32 countries, with a dashed linear fit"><figcaption><b>Figure 1.</b> Sanity check: adjusted exposure against the IMF AI Preparedness Index (r = 0.68). <span class="src">Source: IMF AI Preparedness Index; ILOSTAT; ILO GenAI index.</span></figcaption></figure>
+        <div class="rows"><div class="row"><h4>Question</h4><div><p>How much of a country's work could generative AI reach once you allow for the fact that most jobs in low- and middle-income countries are informal? How much does the answer depend on which exposure index you use, and is the number good enough to put in front of a minister?</p></div></div><div class="row"><h4>Data</h4><div><p>Three exposure indices: the ILO refined global GenAI index 2025 (CC BY 4.0), AIOE (Felten, Raj and Seamans; cited as its authors ask) and the human-rated ‘GPTs are GPTs’ scores (MIT), moved to ISCO-08 through a SOC–ISCO crosswalk. ILOSTAT employment and informal employment by occupation, World Bank WDI, OECD Global Revenue Statistics (all CC BY 4.0), and IMF Fiscal Monitor revenue and the IMF AI Preparedness Index (free reuse with attribution). All downloaded 29 Nov 2026.</p></div></div><div class="row"><h4>Method</h4><div><ul><li>Each index is put on the same footing as a percentile across 427 ISCO-08 occupations; ‘high exposure’ is the ILO's exposed gradients 1–4, and the same number of top occupations for the US indices.</li><li>Informality adjustment, occupation by occupation: effective exposure = exposure × (formal share + θ × informal share), with θ from 0 to 1 (default 0.5). The band combines three indices and the full range of θ.</li><li>A six-rule reliability flag (occupation detail, data age, unclassified workers, index agreement, concentration in one group, informality coverage).</li><li>Fiscal early warning: labour-related revenue × formal share in high-exposure jobs × a displacement or wage-pressure rate, plus a four-scenario Monte Carlo to 2030 (4,000 runs, seed 42) with editable assumptions.</li></ul></div></div><div class="row"><h4>Main results</h4><div><p>At default settings, Nigeria's exposure is 20.3% before and 11.2% after the informality adjustment, and the median across 29 low- and middle-income countries falls from 17.8% to 13.2%. Adjusted exposure correlates with the IMF AI Preparedness Index at 0.68 (0.69 unadjusted, n = 30). Under rapid automation, median revenue at risk in 2030 is 2.1% of total revenue in the UK, 1.5% in Tunisia, 1.3% in South Africa, 0.4% in Nigeria and 0.2% in Bangladesh. A hand check from raw ILOSTAT reproduces the app's figures.</p></div></div><div class="row"><h4>What you can explore</h4><div><p>Country, θ, a digital-access dampener, a strict exposure option and the headline index; the country explorer and a downloadable one-page country brief; rankings and scatters against income, informality and AI preparedness; the fiscal tab with your own scenario assumptions; and a full method and limitations page.</p></div></div><div class="row"><h4>Caveats</h4><div><ul><li>Exposure is technical potential, not a forecast of job losses; there is no ground truth to backtest against.</li><li>θ is an assumption, not an estimate, and dominates the band in highly informal economies. Formal employment stands in for the tax base, which understates revenue at risk.</li><li>Seven countries have no comparable revenue data and show ‘no data’ on the fiscal tab, never a zero.</li></ul></div></div></div>
+        <p class="links"><a class="btn" href="https://ai-exposure-informal-economy.streamlit.app" target="_blank" rel="noopener">Open the analysis →</a><a class="more" href="#top">Back to top ↑</a></p>
+      </div>
+    </details>
+    <details class="note" id="n-nigeria">
+      <summary><span class="nn">Evidence note 2</span><span class="nt">Beyond the Network</span><span class="nm">Nigeria · 774 local government areas · OpenCelliD towers and WorldPop 2025</span><span class="chev" aria-hidden="true"></span></summary>
+      <div class="note-in">
+        <figure class="nfig"><img src="assets/previews/nigeria-fig.jpg" width="1110" height="587" loading="lazy" alt="Lines of model error against distance from the nearest mapped tower for three models and three cross-validation schemes"><figcaption><b>Figure 2.</b> How far can a model see? Error against distance from the nearest mapped tower. <span class="src">Source: OpenCelliD (CC BY-SA 4.0); WorldPop; simulated phone counts.</span></figcaption></figure>
+        <div class="rows"><div class="row"><h4>Question</h4><div><p>Mobile-phone data can only count people where there is signal. Who lives outside mapped coverage in Nigeria, and how well does a model trained where the network can see predict population where it can't?</p></div></div><div class="row"><h4>Data</h4><div><p>OpenCelliD tower locations, 74,809 mapped sites (CC BY-SA 4.0); WorldPop Global2 1 km constrained population 2025 and covariates (CC BY 4.0), used as the reference; geoBoundaries states and LGAs (CC BY 4.0). Real operator data are not public, so phone counts are simulated from WorldPop × a state market share × noise (seed 42) and labelled as such.</p></div></div><div class="row"><h4>Method</h4><div><ul><li>Coverage proxy: within 5, 10 or 15 km of a mapped site in rural areas, 2 km in urban cells.</li><li>Three models trained on covered cells and tested on uncovered ones: a persons-per-building ratio, LightGBM (Poisson), and a Bayesian negative binomial with a Gaussian-process spatial effect in PyMC.</li><li>Three cross-validation schemes (random, 50 km spatial blocks, distance-to-coverage) to show how random splits flatter models; adversarial validation to test whether uncovered places differ.</li></ul></div></div><div class="row"><h4>Main results</h4><div><p>At 10 km, 34% of Nigerians (80.7 million) live outside mapped coverage, and in 289 of 774 LGAs most people do. Models get worse the further they extrapolate: the ratio baseline's error rises from 26% just outside coverage to 62% beyond 40 km, while gradient boosting stays near 26%, and random cross-validation flatters every model. Uncovered places really are different: a classifier tells them apart (AUC 0.81), and 33% sit outside the range the models were trained on. The Bayesian 90% intervals are overconfident at LGA level (48% coverage).</p></div></div><div class="row"><h4>What you can explore</h4><div><p>Coverage radius, model, state and map layer; the invisible-population map; an LGA league table with radius sensitivity; error against distance to the nearest tower; covariate shift; LGA estimates with intervals; and what crowd-sourced tower data misses (172 LGAs, home to 33.1 million people, have no mapped tower).</p></div></div><div class="row"><h4>Caveats</h4><div><ul><li>Towers are crowd-sourced, so coverage is a proxy, not true signal; WorldPop is itself a model, called a reference, not truth.</li><li>Phone counts are simulated. Portfolio demo, not affiliated with any mobile operator or data provider.</li></ul></div></div></div>
+        <p class="links"><a class="btn" href="https://beyond-the-network.streamlit.app" target="_blank" rel="noopener">Open the analysis →</a><a class="more" href="#top">Back to top ↑</a></p>
+      </div>
+    </details>
+    <details class="note" id="n-ghana">
+      <summary><span class="nn">Evidence note 3</span><span class="nt">Census Downscaling Lab</span><span class="nm">Ghana · 16 regions · 260 districts · 2021 census on a 100 m grid</span><span class="chev" aria-hidden="true"></span></summary>
+      <div class="note-in">
+        <figure class="nfig"><img src="assets/previews/ghana-fig.jpg" width="1200" height="772" loading="lazy" alt="Scatter of M3 district estimates with 90% whiskers against 2021 census counts on log scales"><figcaption><b>Figure 3.</b> Estimated against true district counts, with 90% intervals. <span class="src">Source: GSS 2021 census via HDX; model estimates.</span></figcaption></figure>
+        <div class="rows"><div class="row"><h4>Question</h4><div><p>Given only Ghana's 16 regional population totals, how well can five models rebuild where people live on a 100 m grid, and are their uncertainty bands honest? Every model is scored against the real 2021 census count in all 260 districts.</p></div></div><div class="row"><h4>Data</h4><div><p>Ghana Statistical Service 2021 Population and Housing Census district and region totals, and district boundaries, via UNFPA/OCHA on HDX (CC BY-IGO); Google Open Buildings v3 footprints, 11.0 million buildings (CC BY 4.0); WorldPop Global2 covariates at 100 m (built-up surface, distance to roads and water, night-time lights, elevation, slope, land cover) and WorldPop's own estimate as a labelled benchmark (CC BY 4.0).</p></div></div><div class="row"><h4>Method</h4><div><ul><li>Two scenarios: A gives the models only the 16 region totals; B also gives the true counts of a random half of the districts and scores the other half.</li><li>M0 spreads people evenly over settled cells; M1 by building footprint area; M2 with a random forest, WorldPop-style; M3 is a Bayesian hierarchical model in PyMC with a BYM2 spatial effect and 90% intervals; M4 cross-checks M3 in R-INLA.</li><li>Every model and every posterior draw adds up exactly to the region totals. Calibration is checked at 50% and 90%, and a leave-one-region-out check hides each region in turn.</li></ul></div></div><div class="row"><h4>Main results</h4><div><p>With region totals only, the Bayesian model M3 has a median district error of 21.7% (M4 20.7%), against 35.7% for an even spread, and its 90% band holds the true count in 91.9% of districts. With half the districts known, the random forest is best (13.6%) and M3 reaches 15.3%. PyMC and R-INLA agree closely (correlation of district estimates 0.988). An honest twist: a plain building-count rule reaches 15.9% in scenario A, better than M3; with only 16 numbers to learn from, the Bayesian model's value is calibrated uncertainty rather than accuracy.</p></div></div><div class="row"><h4>What you can explore</h4><div><p>Model, scenario, map layer (estimate, uncertainty width or error against the census) and region; the national map; 100 m zooms of Accra, Kumasi and Tamale; the scorecard; estimates against census counts; calibration; the two engines compared; what drives density; the ten worst districts with likely reasons; and a planning view of district intervals.</p></div></div><div class="row"><h4>Caveats</h4><div><ul><li>The census counts people where they slept on census night; buildings are not homes; footprints date from about 2023.</li><li>WorldPop's benchmark was fitted with district census data, so it is a reference line, not a fair competitor. Portfolio demo, not affiliated with any data provider.</li></ul></div></div></div>
+        <p class="links"><a class="btn" href="https://census-downscaling-lab.streamlit.app" target="_blank" rel="noopener">Open the analysis →</a><a class="more" href="#top">Back to top ↑</a></p>
+      </div>
+    </details>
+    <details class="note" id="n-mup">
+      <summary><span class="nn">Evidence note 4</span><span class="nt">Did Minimum Unit Pricing Work?</span><span class="nm">Scotland against England & Wales · annual retail sales 2000–2025</span><span class="chev" aria-hidden="true"></span></summary>
+      <div class="note-in">
+        <figure class="nfig"><img src="assets/previews/mup-fig.jpg" width="1200" height="800" loading="lazy" alt="Dot-and-whisker chart of estimated effects with 95% intervals, beside the PHS estimates and two placebo tests"><figcaption><b>Figure 4.</b> The estimate: this dashboard's effects beside the published PHS figures, with placebo tests and a sensitivity check. <span class="src">Source: Public Health Scotland MESAS; dashboard estimates.</span></figcaption></figure>
+        <div class="rows"><div class="row"><h4>Question</h4><div><p>Did Scotland's minimum unit price for alcohol (50p from May 2018, 65p from September 2024) reduce how much alcohol is bought, compared with England &amp; Wales, and how sure can we be?</p></div></div><div class="row"><h4>Data</h4><div><p>Public Health Scotland's MESAS Monitoring Report 2022 (annual sales 1994–2021 and off-trade sales by price band 2017–2021) and its Alcohol Consumption and Harms Dashboard (June 2026 release, 2017–2025). Open Government Licence v3.0; the underlying retail data are © NielsenIQ/CGA and Circana as credited by PHS. The two data vintages are never spliced.</p></div></div><div class="row"><h4>Method</h4><div><ul><li>Controlled interrupted time series on the log gap between Scotland and England &amp; Wales: a linear pre-trend plus the share of each year under minimum pricing, with Newey–West standard errors. Main window 2010–2019.</li><li>Two placebo tests that pretend the policy started in 2015 or 2016, and a sensitivity window to 2021, flagged because Wales brought in its own minimum price in March 2020 and COVID disrupted both countries.</li><li>A counterfactual Scotland with a 95% prediction band, and an early, indicative look at the 65p uprating from five annual points.</li></ul></div></div><div class="row"><h4>Main results</h4><div><p>At default settings the 50p price is linked to a 3.1% fall in alcohol sold per adult (95% CI −4.8% to −1.4%), close to PHS's published −3.0% (−4.2% to −1.8%). The fall is in shops and supermarkets (off-trade −4.1%); pubs and restaurants show no clear change (−0.2%, −5.4% to +5.4%). Both placebo tests are close to zero, as they should be. The 65p uprating shows no detectable effect yet (+2.3%, −16.6% to +25.4%).</p></div></div><div class="row"><h4>What you can explore</h4><div><p>Trade, drink type, model pre-period and data series; the two series and the gap the model uses; estimates beside the PHS benchmarks; the counterfactual and litres ‘avoided’; price bands and price per unit; and neutral summaries of the PHS evaluation and the main critique.</p></div></div><div class="row"><h4>Caveats</h4><div><ul><li>Annual data and a single comparison area give wide intervals.</li><li>Sales are not consumption: cross-border buying, tourism and duty-free are not captured.</li><li>Outcomes here are sales and prices only, not health. Estimates are this dashboard's own.</li></ul></div></div></div>
+        <p class="links"><a class="btn" href="https://minimum-unit-pricing.streamlit.app" target="_blank" rel="noopener">Open the analysis →</a><a class="more" href="#top">Back to top ↑</a></p>
+      </div>
+    </details>
+    <details class="note" id="n-diffusion">
+      <summary><span class="nn">Evidence note 5</span><span class="nt">Policy Diffusion Map</span><span class="nm">50 US states and EU-27 + UK · 12 policies · 1960–2025</span><span class="chev" aria-hidden="true"></span></summary>
+      <div class="note-in">
+        <figure class="nfig"><img src="assets/previews/diffusion-fig.jpg" width="1400" height="969" loading="lazy" alt="Map of US states with comprehensive medical cannabis programmes in 2025, the cumulative adoption curve since 1996, and first and latest adopters"><figcaption><b>Figure 5.</b> Medical cannabis: states with a comprehensive programme in 2025, and the adoption curve since 1996. <span class="src">Source: SPID v1.2 (CC0); later years from public sources.</span></figcaption></figure>
+        <div class="rows"><div class="row"><h4>Question</h4><div><p>How do policies spread from place to place: who moves first, who follows, and how fast does an idea travel once it starts?</p></div></div><div class="row"><h4>Data</h4><div><p>United States: the State Policy Innovation and Diffusion database (SPID v1.2, Harvard Dataverse, CC0), extended past 2017 with KFF, the US Department of Labor and other named public sources. Europe (EU-27 + UK in every year): OECD Corporate Tax Statistics, the European Commission's VAT rate history, the World Bank Carbon Pricing Dashboard, and national laws coded by hand. Every source is named under its map.</p></div></div><div class="row"><h4>Method</h4><div><ul><li>Each policy is coded per place and year as yes/no, a category (none, partnership, marriage) or a rate, in one long-format table.</li><li>An animated choropleth with a year slider; beside it the cumulative adoption curve (or the median and range for rates) and the first and latest adopters.</li><li>Hand-coded dates were fact-checked in a second pass against public sources, and four were corrected. A key study from the diffusion literature is shown with each policy.</li></ul></div></div><div class="row"><h4>Main results</h4><div><p>In 2025, 45 of 50 US states run a lottery, 40 have expanded Medicaid and 39 allow medical cannabis; the median state minimum wage rose from $5.15 in 2000 to $10.92 in 2024. In Europe, 24 of 28 countries recognise same-sex unions (17 with marriage), 15 have a carbon tax, and the median corporate tax rate fell from 32% in 2000 to 22% in 2025.</p></div></div><div class="row"><h4>What you can explore</h4><div><p>United States or Europe; twelve policies; play the spread year by year or drag the slider; the adoption curve; first and latest adopters and those that never adopted; the data table with a CSV download; and the source and key study for each policy.</p></div></div><div class="row"><h4>Caveats</h4><div><ul><li>Descriptive only: the map shows when places adopted, not why.</li><li>Hand-coded policies rely on the public sources named under each map. Minimum wage stops in 2024 and corporate tax starts in 2000.</li><li>Smoke-free workplaces are coded strictly (bars included), so some countries with partial bans count as never.</li></ul></div></div></div>
+        <p class="links"><a class="btn" href="https://policy-diffusion-map.streamlit.app" target="_blank" rel="noopener">Open the analysis →</a><a class="more" href="#top">Back to top ↑</a></p>
+      </div>
+    </details>
+    <details class="note" id="n-projects">
+      <summary><span class="nn">Evidence note 6</span><span class="nt">Major Projects Tracker</span><span class="nm">UK Government Major Projects Portfolio · 14 annual reports, 2013–2026</span><span class="chev" aria-hidden="true"></span></summary>
+      <div class="note-in">
+        <figure class="nfig"><img src="assets/previews/projects-fig.jpg" width="1400" height="1171" loading="lazy" alt="Model comparison table, calibration chart and a ranked list of amber projects with their predicted chance of turning red"><figcaption><b>Figure 6.</b> Which amber projects could turn red next? Model scores against simple baselines, calibration, and the ranked list. <span class="src">Source: GMPP data 2013–2026 (OGL); dashboard model.</span></figcaption></figure>
+        <div class="rows"><div class="row"><h4>Question</h4><div><p>Which of the government's major projects are struggling, how do delivery-confidence ratings move from one report to the next, and can next year's red ratings be predicted better than by assuming that red stays red?</p></div></div><div class="row"><h4>Data</h4><div><p>Fourteen years of Government Major Projects Portfolio data from gov.uk: about 200 departmental CSV files for the 2013–2024 reports, the NISTA annual report data for 2025 and 2026, and the April 2026 reset list. Open Government Licence v3.0.</p></div></div><div class="row"><h4>Method</h4><div><ul><li>Harmonised file layouts, field names and rating scales (5-point until 2021, 3-point from 2022) onto one red, amber and green scale; projects matched across years by ID, name and cautious fuzzy matching, with every fuzzy match logged.</li><li>Markov transitions between ratings, with leaving the portfolio as an absorbing state; slippage as the latest approved end date against the first one reported.</li><li>A ‘red at the next report’ classifier (logistic regression against gradient boosting), validated year by year on later reports only, with SHAP-based reasons; and themes in departmental commentary.</li></ul></div></div><div class="row"><h4>Main results</h4><div><p>The 2026 report covers 189 projects with £464.1bn of published whole-life cost (the official total, £924.2bn, includes costs withheld at project level): 18% are red, 58% amber, and the median end date has moved 17 months since first reported. Red stays red at the next report 39% of the time and amber turns red within two reports 17% of the time. The model gives only a modest gain over ‘red stays red’ (holdout PR-AUC 0.58 against 0.40) and catches the same number of reds among its top flags. In April 2026 the portfolio was reset to 81 projects.</p></div></div><div class="row"><h4>What you can explore</h4><div><p>Report year, department, category, rating and cost band; a Sankey of rating changes between any two reports; transition matrices; cost against slippage; a departmental scorecard; any project's end-date drift; amber projects ranked by risk with reasons; and themes in what departments say.</p></div></div><div class="row"><h4>Caveats</h4><div><ul><li>Ratings and figures are as published; costs mix nominal and real prices across years.</li><li>‘Baseline’ means first reported end date, because the files publish only one end date a year.</li><li>The risk model is a screening aid built on published ratings, not a forecast of what the assessors will decide.</li></ul></div></div></div>
+        <p class="links"><a class="btn" href="https://major-projects-tracker.streamlit.app" target="_blank" rel="noopener">Open the analysis →</a><a class="more" href="#top">Back to top ↑</a></p>
+      </div>
+    </details>
+    <details class="note" id="n-speech">
+      <summary><span class="nn">Evidence note 7</span><span class="nt">UK Speech Positions</span><span class="nm">House of Commons · 1.32 million speeches · May 2005 – Nov 2026</span><span class="chev" aria-hidden="true"></span></summary>
+      <div class="note-in">
+        <figure class="nfig"><img src="assets/previews/speech-fig.jpg" width="1400" height="1363" loading="lazy" alt="Lines of Conservative and Labour positions on health and the NHS by quarter since 2005, with uncertainty bands and election lines, above notes listing the words found at each end of the scale in each parliament"><figcaption><b>Figure 7.</b> Health and the NHS: Conservative and Labour positions by quarter with 95% bootstrap bands, and the words found at each end of the scale. <span class="src">Source: TheyWorkForYou/ParlParse; Manifesto Project; Wordfish estimates.</span></figcaption></figure>
+        <div class="rows"><div class="row"><h4>Question</h4><div><p>Where do UK parties and their front-benchers sit on the big policy areas, judged only from the words they use in the House of Commons, and how have those positions moved since 2005?</p></div></div><div class="row"><h4>Data</h4><div><p>Every House of Commons speech from 11 May 2005 to 4 November 2026 from TheyWorkForYou/ParlParse (1,321,592 speeches, 2,537 MPs, 5,362 dated front-bench roles), and the Manifesto Project's coded UK manifesto sentences (MPDS2026a), used to train the topic classifier and to check the results.</p></div></div><div class="row"><h4>Method</h4><div><ul><li>Sentences sorted into policy areas by a TF-IDF and ridge classifier trained on 46,305 coded manifesto sentences (67% held-out accuracy), then into narrower sub-areas by keyword; technical debates (clause stages, statutory instruments) removed.</li><li>Wordfish, a text-scaling model that places speakers on a scale from their word use, fitted per sub-area and parliament on one document per party per quarter; front-benchers placed on the same scale; 95% bands from a conditional bootstrap.</li><li>Checked against the Manifesto Project's party order, with areas held back where parties don't separate.</li></ul></div></div><div class="row"><h4>Main results</h4><div><p>Five areas are shown: the NHS, the EU and Brexit, energy and climate, immigration, and business and industry. Four are held back (public finances, nature and water, the armed forces, foreign conflicts). Across shown areas, 31 of 45 quarterly fits agree with the manifesto order of the parties, and 3 of 45 are flagged as splitting government from opposition rather than left from right.</p></div></div><div class="row"><h4>What you can explore</h4><div><p>Policy area; up to four parties or front-benchers; quarterly or monthly positions with bands and election lines; the words found at each end of every scale; and the checks that failed.</p></div></div><div class="row"><h4>Caveats</h4><div><ul><li>Experimental: the main dimension Wordfish finds is sometimes the topic of the day rather than position, so lines can move together.</li><li>Fits are per parliament, so levels are not strictly comparable across parliaments.</li></ul></div></div></div>
+        <p class="links"><a class="btn" href="https://uk-speech-positions.streamlit.app" target="_blank" rel="noopener">Open the analysis →</a><a class="more" href="#top">Back to top ↑</a></p>
+      </div>
+    </details>
+    <details class="note" id="n-productivity">
+      <summary><span class="nn">Evidence note 8</span><span class="nt">Regional Productivity</span><span class="nm">UK · ITL1, ITL2 and ITL3 regions · 2004–2023</span><span class="chev" aria-hidden="true"></span></summary>
+      <div class="note-in">
+        <figure class="nfig"><img src="assets/previews/regprod-fig.jpg" width="1100" height="1295" loading="lazy" alt="Ranked bars of the productivity index for all 46 ITL2 regions in 2023, with hollow dots for 2004"><figcaption><b>Figure 8.</b> The league table: productivity per hour worked, ITL2 regions, 2023 (UK = 100). <span class="src">Source: ONS subregional productivity.</span></figcaption></figure>
+        <div class="rows"><div class="row"><h4>Question</h4><div><p>Why is output per hour so much higher in some UK regions than others, how much comes from what a region does (its industry mix) rather than how productively it does it, and are poorer regions catching up?</p></div></div><div class="row"><h4>Data</h4><div><p>Office for National Statistics: subregional productivity (June 2025 edition, 2004–2023), regional gross value added by industry (September 2026), the Business Register and Employment Survey via Nomis (2015–2023), and ONS geography lookups. Open Government Licence v3.0.</p></div></div><div class="row"><h4>Method</h4><div><ul><li>A league table on ONS's own smoothed productivity index (UK = 100), matching the published table.</li><li>Shift-share: each region's gap to the Great Britain average split into industry mix, within-industry productivity, their interaction, and imputed rent; the four parts add up exactly. Done per job, because hours by industry are not published for small areas.</li><li>Convergence: β-convergence (do poorer regions grow faster?) with robust standard errors, and σ-convergence (is the spread narrowing?), with the COVID years flagged.</li><li>Region types by k-means on industry structure, level and growth, and a ‘what if’ counterfactual that gives a region another area's industry mix.</li></ul></div></div><div class="row"><h4>Main results</h4><div><p>In 2023 the most productive ITL2 region (Inner London – West, 154) produced twice as much per hour as the least (Mid and South West Wales, 77), and London as a whole is 29% above the UK average. Industry mix explains only part of the gaps: a median of 17% across regions with a gap of five points or more. There is no sign of catch-up: from 2004 to 2019 poorer regions grew no faster (β = +0.13, p = 0.74), and the spread barely moved (14.6% to 14.8%).</p></div></div><div class="row"><h4>What you can explore</h4><div><p>Geography level, year, per hour or per job, and any region; the league table and map; the shift-share for any region and which industries drive its gap; the convergence charts; five region types; and the ‘what if’ industry mix.</p></div></div><div class="row"><h4>Caveats</h4><div><ul><li>Shift-share is an accounting split, not a causal one, and uses Great Britain only (BRES does not cover Northern Ireland).</li><li>Region types overlap (silhouette about 0.17); read the labels as tendencies.</li></ul></div></div></div>
+        <p class="links"><a class="btn" href="https://regional-output.streamlit.app" target="_blank" rel="noopener">Open the analysis →</a><a class="more" href="#top">Back to top ↑</a></p>
+      </div>
+    </details>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div><p class="name">Farzad Vaziri</p><p>Policy and economic research: 8 interactive analyses.</p></div>
+  <div>
+    <p><b>Data.</b> Open data from the ILO, ILOSTAT, the World Bank, OECD and IMF; Ghana Statistical Service via HDX, Google Open Buildings, WorldPop and OpenCelliD (CC BY-SA 4.0; images showing the tower layer carry that licence); Public Health Scotland, gov.uk and the ONS (Open Government Licence v3.0); SPID (CC0); TheyWorkForYou/ParlParse and the Manifesto Project. Sources and licences are named in each evidence note and in each analysis.</p>
+    <p><b>Please note.</b> Live apps may take up to 30 seconds to wake on first visit. The analyses are independent portfolio work, not official statistics, and are not affiliated with any of the data publishers.</p>
+  </div>
+</div></footer>
+</body>
+</html>
